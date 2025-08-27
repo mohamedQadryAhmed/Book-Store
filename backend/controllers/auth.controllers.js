@@ -97,4 +97,16 @@ const logout = async (req, res) => {
   }
 };
 
-export { register, login, logout };
+const getProfile = async (req, res) => {
+  try {
+    const user = req.user;
+    if (!user) {
+      return fail(res, { email: 'Unauthorized, Please login.' }, 401);
+    }
+    return success(res, user, '', 200);
+  } catch (e) {
+    return error(res, e.message);
+  }
+};
+
+export { register, login, logout, getProfile };
